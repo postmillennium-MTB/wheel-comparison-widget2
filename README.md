@@ -147,7 +147,8 @@ engine, forever, not just at the two dated snapshots below.
 
 This widget's own `<script id="engine">` block (in `index.html`) is a
 copy of that already-checked JS file, taken at wheel-physics-core commit
-`1e81384` (2026-10-24, discrete-spoke strength and buckling). Later core
+`1e81384` (2026-10-24, discrete-spoke strength and buckling) and last
+re-synced at `4aff90a` (2026-12-11, rim radius ERD/2 + 3.5 mm). Later core
 additions (taco estimate, per-spoke and torque output, insight outputs) are
 used only by the Lab and are not in this copy; they left the outputs this
 widget shows unchanged. `.github/workflows/core-sync.yml` checks the copy
