@@ -12,11 +12,12 @@ The wheel-strength math comes from Matthew Ford's Mode Matrix method via
   postmillenniumrenaissance.com/wheel-comparison-widget2/ serves this repo's
   `main`, so work on a branch and merge only with Jon's go.
 - **The engine is a copy.** `<script id="engine">` in `index.html` is a copy
-  of wheel-physics-core's `js/engine.js` (currently from commit `1e81384`).
+  of wheel-physics-core's `js/engine.js` (currently matching commit `4aff90a`,
+  2026-12-11; it leaves out the core outputs only the Lab uses).
   Change the math there, validate it there, then re-sync the copy; never edit
   the physics here first. `js/build-link.js`, `js/share-text.js` and `js/my-wheel.js` are pasted in the same way.
   `tools/check-core-sync.mjs` (CI: `core-sync.yml`, also weekly) fails when
-  either copy no longer matches the core's main branch; after a re-sync,
+  any copy no longer matches the core's main branch; after a re-sync,
   update the commit named here and in the README.
 - **Stiffness and strength are different words.** Stiffness (`K_lat`,
   `K_rad`) is load per unit deflection; strength (`F_lat`, `F_rad`) is the
