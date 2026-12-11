@@ -1273,7 +1273,7 @@ matches the library to floating-point precision across the full hub catalogue.
 slack, computed with the library's own Mode Matrix using individual (discrete) spokes with
 lateral and radial deflection coupled, and checked against it to floating-point precision.
 They mark the onset of lost preload, not wheel collapse; rim buckling (taco) is not modelled.
-Spoke geometry uses the rim beam-centroid radius (ERD/2 + 11 mm) per Ford §3.2; 3-cross lacing;
+Spoke geometry uses a rim radius of ERD/2 + 3.5 mm (306 mm on a 29in rim, as in Ford's own wheel simulator); 3-cross lacing;
 steel spokes, E = 210 GPa. Rim: DT Swiss TK540, stiffness as measured by Ford, Peng &amp; Balogun (2018).
 Hub flange dimensions compiled from manufacturer documentation.
 <span class="credit">This project could not have been possible without the work of Mechanical
@@ -1693,12 +1693,22 @@ function maxGenEig(Km, Kg, ix) {
  * calc(erd_mm, hub, spkDS, spkNDS, tDS_kgf, EIL, EIR, GJ, EA_rim, Ns, N)
  *
  * hub: { ds, nds (center-to-flange, mm), pds, pnds (flange pitch dia, mm) }
- * Rim radius follows the validated convention R = ERD/2 + 11 mm (beam
- * centroid sits ~11 mm inboard of the nipple seat for a double-wall MTB rim).
+ * Rim radius: R = ERD/2 + RIM_CENTROID_OFFSET_M (3.5 mm), the radius at
+ * which Ford's model puts both the rim beam and the spoke ends. At the
+ * tools' 29" ERD of 605 mm that is 306 mm, the rim radius Ford's own wheel
+ * simulator uses for a 622 mm rim (bicyclewheel.info/wheel-simulator; see
+ * validation/simulator-check-2026-11-11/). His thesis research wheel, a
+ * 700C Sun-Ringle CR18, uses R = 304 mm, measured at the bottom of the rim
+ * section (Ford 2018, Appendix B, Table B.1). Until 2026-12-11 this was
+ * ERD/2 + 11 mm (313.5 mm at ERD 605), cited to "Ford §3.2"; that section
+ * is his acoustic test procedure and gives no such figure, and 313.5 mm
+ * lies outside the 311 mm bead-seat radius of a 29" rim, where a rim's
+ * centroid cannot be.
  */
+const RIM_CENTROID_OFFSET_M = 0.0035;   // [m] added to ERD/2; see calc() header
 function calc(erd_mm, hub, spkDS, spkNDS, tDS_kgf, EIL, EIR, GJ, EA_rim, Ns, N) {
   const PI = Math.PI;
-  const R  = erd_mm / 2 / 1000 + 0.011;     // rim centroid radius [m]
+  const R  = erd_mm / 2 / 1000 + RIM_CENTROID_OFFSET_M;  // rim radius [m]
   const nCross = 3;
 
   // ── Spoke geometry — Spoke.__init__ in bicycle_wheel.py ──────────────────
@@ -2493,16 +2503,16 @@ function wheelsPause() { SWHEEL.pause(); if (SWHEEL_B) SWHEEL_B.pause(); }
 
 /* Drive-side bracing angle (degrees): the angle between a spoke and the
    wheel plane. Uses the engine's own spoke geometry (calc() above): rim
-   centroid radius ERD/2 + 11 mm, and a 3-cross spoke running a chord from
+   radius ERD/2 + 3.5 mm, and a 3-cross spoke running a chord from
    the flange's pitch circle to the rim rather than a radial line. It used to
-   be atan(offset / (ERD/2 - flange radius)), which reads about 11% high
-   (5.06° vs 4.56° for the CK 148 on a 29in, 32H wheel) and disagreed with
+   be atan(offset / (ERD/2 - flange radius)), which reads about 8% high
+   (5.01° vs 4.63° for the CK 148 on a 29in, 32H wheel) and disagreed with
    both the engine and the Wheel Strength Lab. Used for the sentence under
    the compact rows and for the on-canvas annotation (makeWheel's theta). A
    single angle read on its own doesn't say whether that's steep or shallow;
    printing the other build's angle alongside it is what makes it legible. */
 function bracingAngle(erd_mm, ds, pds, Ns) {
-  var R = erd_mm / 2 + 11, Rh = pds / 2, dth = 2 * Math.PI / (Ns / 2) * 3;
+  var R = erd_mm / 2 + 3.5, Rh = pds / 2, dth = 2 * Math.PI / (Ns / 2) * 3;
   var dv = R - Rh * Math.cos(dth), dw = Rh * Math.sin(dth);
   return Math.atan(ds / Math.sqrt(dv * dv + dw * dw)) * 180 / Math.PI;
 }
