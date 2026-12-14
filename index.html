@@ -3933,8 +3933,9 @@ function calcCfg(cfg, rim, tds) {
    stiffness reaches zero -- so F_lat falls to zero, which is true to the model
    and is drawn -- and beyond it the stiffness goes negative (an unstable wheel,
    not a weaker one). Near a pole of the Fourier sum F_lat then swings through
-   values like -362 kgf and back to a positive number that means nothing. A 32"
-   KOM Xeno 148 does exactly that above ~121 kgf DS. Charts stop at buckling
+   values like -362 kgf and back to a positive number that means nothing. With
+   the stock rim no catalogue hub gets there at the menus' tensions; a much
+   softer typed-in rim can. Charts stop at buckling
    rather than plot the formula outside the range where it describes a wheel. */
 const BUCKLED_PCT = 100;   // average tension / critical tension, %
 const isBuckled = m => !(m.T_safety < BUCKLED_PCT) || !(m.K_lat > 0) || !isFinite(m.F_lat);
