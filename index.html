@@ -2344,12 +2344,16 @@ const COLLAPSE_ON_NARROW = ['frad', 'klat', 'ratio', 'decomp', 'scatter', 'sweep
 // on the bigger wheel. Each side now defaults its tension from its OWN
 // wheel size instead.
 //
-// 100kgf at 32" keeps most catalogue hubs under this tool's own "tight"
-// buckling-margin threshold (70%, see chip() below) at that size; 120kgf
-// elsewhere matches MTB-wheel-lab's default, the sibling tool built on the
-// same wheel-physics-core engine, so a hub pair compared on both tools reads
-// consistently unless you deliberately move a tension slider.
-function defaultTensionFor(wheelSize) { return wheelSize === '32' ? 100 : 120; }
+// 120kgf at every size matches MTB-wheel-lab's default, the sibling tool
+// built on the same wheel-physics-core engine, so a hub pair compared on both
+// tools reads consistently unless you deliberately move a tension slider.
+// Until 2026-12-13 32" defaulted to 100kgf, to stay clear of buckling on the
+// placeholder rim. On the measured TK540 rim a 32" build at 120kgf sits at
+// 46% of buckling at most, and every catalogue hub is stronger at 120 than at
+// 100, so the lower default only made 32" wheels look weaker. The 32" rim
+// specs we found (Nextie Alpha 32, 2026) call for 110-130 kgf.
+// The per-size hook stays so a size can be given its own default again.
+function defaultTensionFor(wheelSize) { return 120; }
 
 const DEFAULT_TDS148 = defaultTensionFor(DEFAULTS.wheel148);
 const DEFAULT_TDS157 = defaultTensionFor(DEFAULTS.wheel157);
