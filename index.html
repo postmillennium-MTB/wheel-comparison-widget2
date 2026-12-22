@@ -386,6 +386,7 @@ body.simple .simple-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:2
 .s-credit{font-size:10.5px;color:var(--faint);margin-top:10px;line-height:1.5}
 .s-credit a{color:var(--b-text);text-decoration:underline;text-underline-offset:2px}
 .s-credit a:hover{text-decoration-thickness:2px}
+.s-credit p{margin:0 0 6px}.s-credit p:last-child{margin-bottom:0}
 
 /* The wheel and the switch that says which hub it is showing. Changing a hub
    above points the wheel at it; the switch is for flipping back and forth. */
@@ -848,6 +849,7 @@ html[data-theme="mgb"] .hero,html[data-theme="tr6"] .hero,html[data-theme="db5"]
 .note a{color:var(--on-ground-link);text-decoration:underline;text-underline-offset:2px}
 .note a:hover{text-decoration-thickness:2px}
 .note .credit{display:block;margin-top:10px;color:var(--on-ground);font-weight:600}
+.note .credit-body{display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -961,9 +963,10 @@ Ford's discrete-spoke model, checked against his code the same way.</p>
   <div class="s-foot">
     <button type="button" class="s-more" id="s-more" hidden>Show the full
       breakdown &mdash; stiffness, vertical hits and buckling margin &rarr;</button>
-    <div class="s-credit">This project could not have been possible without the
+    <div class="s-credit"><p>This project could not have been possible without the
       work of Mechanical Engineer <a href="https://dashdotrobot.com/"
-      target="_blank" rel="noopener">Matt Ford</a>.</div>
+      target="_blank" rel="noopener">Matt Ford</a>, Associate Teaching Professor at University of Washington Tacoma USA.</p>
+      <p>This site&rsquo;s calculations are informed by academic papers from Matt Ford including the landmark 2018 <i>Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel</i>, Northwestern University. Strength figures (F_lat, F_rad) are the point lateral or radial loads cause the first spoke to go slack (lose tension). A spoke losing tension is a prequel for a taco or rim failure. Hub flange dimensions compiled directly from manufacturer documentation. More details of calculations and assumptions can be found in the <a href="https://github.com/postmillennium-MTB/wheel-comparison-widget2#readme" target="_blank" rel="noopener">readme</a>. Always verify against manufacturer data and a professional wheel builder before making decisions.</p></div>
   </div>
 </div>
 
@@ -1277,7 +1280,8 @@ Spoke geometry uses a rim radius of ERD/2 + 3.5 mm (306 mm on a 29in rim, as in 
 steel spokes, E = 210 GPa. Rim: DT Swiss TK540, stiffness as measured by Ford, Peng &amp; Balogun (2018).
 Hub flange dimensions compiled from manufacturer documentation.
 <span class="credit">This project could not have been possible without the work of Mechanical
-Engineer <a href="https://dashdotrobot.com" target="_blank" rel="noopener">Matt Ford</a>.</span>
+Engineer <a href="https://dashdotrobot.com" target="_blank" rel="noopener">Matt Ford</a>, Associate Teaching Professor at University of Washington Tacoma USA.</span>
+<span class="credit-body">This site&rsquo;s calculations are informed by academic papers from Matt Ford including the landmark 2018 <i>Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel</i>, Northwestern University. Strength figures (F_lat, F_rad) are the point lateral or radial loads cause the first spoke to go slack (lose tension). A spoke losing tension is a prequel for a taco or rim failure. Hub flange dimensions compiled directly from manufacturer documentation. More details of calculations and assumptions can be found in the <a href="https://github.com/postmillennium-MTB/wheel-comparison-widget2#readme" target="_blank" rel="noopener">readme</a>. Always verify against manufacturer data and a professional wheel builder before making decisions.</span>
 </p>
 </div>
 
