@@ -1,4 +1,4 @@
-name: Engine copy matches wheel-physics-core
+name: Engine copy and README figures
 
 # index.html carries pasted copies of wheel-physics-core's js/engine.js and
 # js/build-link.js. This checks them against the core's current main branch:
@@ -28,3 +28,6 @@ jobs:
           node-version: "20"
       - name: Compare the widget's copies with the core
         run: node tools/check-core-sync.mjs wheel-physics-core
+      - name: Compare the figures quoted in README.md with the engine
+        if: ${{ !cancelled() }}
+        run: node tools/check-readme-numbers.mjs
