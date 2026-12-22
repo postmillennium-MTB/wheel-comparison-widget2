@@ -8,7 +8,7 @@ Live widget: [postmillenniumrenaissance.com/wheel-comparison-widget2](https://ww
 
 ## What this tool does
 
-This widget lets you select a real hub from each axle standard, choose wheel size and spoke gauge, and see how the two builds compare across four structural metrics: lateral stiffness, lateral strength, radial strength, and buckling margin. All four are computed from the geometry you enter — not looked up from a table.
+This widget lets you select a real hub from each axle standard, choose wheel size and spoke gauge, and see how the two builds compare across five measures: lateral strength, radial strength, lateral stiffness, tension balance, and buckling margin. All five are computed from the geometry you enter — not looked up from a table.
 
 The result the widget is built around — lateral strength, F_lat — is surfaced as a single headline verdict at the top of the comparison column ("157x12 wheel wins," followed by the percentage), with the raw kgf for both builds shown underneath it. Every other metric lives in the cards below, available but deliberately secondary; the point of the tool is that one number, and the layout says so.
 
@@ -24,11 +24,11 @@ The intended audience is two groups who often want the same answer for different
 
 **Card headers.** Each side's config card leads with the numeric axle standard ("148x12" / "157x12") set large and centered, with the marketing nickname ("Boost axle" / "Super Boost axle") in smaller type beneath it. The nickname carries a hover tooltip with its trademark trivia — "Boost is a marketing nickname from Trek, circa 2014/2015" and "Super Boost is a marketing nickname from Pivot, circa 2016" — so the jargon stays in the UI but is explained on demand rather than assumed.
 
-**Simplified mode.** The toggle at the top right strips the page back to what a reader asks first: which two hubs, and how much stronger one is than the other. It hides the shared build settings, both sides' config cards, the headline verdict card, all six detail cards, the bottom-line paragraph, and the method note. What it shows, top to bottom on a phone: two framed rows, one per hub (amber first, blue second), each with its own picker, the axle standard that hub belongs to (`148x12` or `157x12`), and a bar and kgf figure for its lateral strength on one shared scale; the answer in a frame of its own, set as one sentence on three lines (`157x12` / `is 28% stronger` / `than 148x12`), always leading with the stronger build; the condition strip (`29" · 32H · 120 kgf DS · same rim both sides · drive-side bracing 4.63° (148x12) vs 5.55° (157x12)`); and the wheel, drawn from the real flange geometry, with a small "Wheel shows" switch under it (`148x12`, `157x12`, or `Both`, which draws the two wheels side by side with one shared camera, so dragging either turns both). The answer is on a phone's first screen and the wheel is the picture of it, not the way in. Nothing leaves the DOM — every hidden control stays wired and keeps feeding the engine, so switching back shows a fully current full view, and the hub you pick in either view is the same state. The mode rides in the shareable link as `sm=148`, `sm=157` or `sm=both`, naming which row the wheel was showing (or both) (the first or the second; the numbers are the historical names of the two slots, not the standards they hold, so a 148-vs-148 comparison still has an `sm=157` second row), so a simplified comparison can be sent as one. On a laptop the title and header buttons are centred over the stage, which is capped narrower than the page. A one-line credit to [Matt Ford](https://dashdotrobot.com/), whose Mode Matrix method the whole tool runs on, sits at the foot of the stage.
+**Simplified mode.** The toggle at the top right strips the page back to what a reader asks first: which two hubs, and how much stronger one is than the other. It hides the shared build settings, both sides' config cards, the headline verdict card, every detail card, the bottom-line paragraph, and the method note. What it shows, top to bottom on a phone: two framed rows, one per hub (amber first, blue second), each with its own picker, the axle standard that hub belongs to (`148x12` or `157x12`), and a bar and kgf figure for its lateral strength on one shared scale; the answer in a frame of its own, set as one sentence on three lines (`157x12` / `is 15 percent stronger` / `than 148x12`), always leading with the stronger build; the condition strip (`29" · 32H · 120 kgf DS · same rim both sides · drive-side bracing 4.63° (148x12) vs 5.52° (157x12)`); and the wheel, drawn from the real flange geometry, with a small "Wheel shows" switch under it (`148x12`, `157x12`, or `Both`, which draws the two wheels side by side with one shared camera, so dragging either turns both). The answer is on a phone's first screen and the wheel is the picture of it, not the way in. Nothing leaves the DOM — every hidden control stays wired and keeps feeding the engine, so switching back shows a fully current full view, and the hub you pick in either view is the same state. The mode rides in the shareable link as `sm=148`, `sm=157` or `sm=both`, naming which row the wheel was showing (or both) (the first or the second; the numbers are the historical names of the two slots, not the standards they hold, so a 148-vs-148 comparison still has an `sm=157` second row), so a simplified comparison can be sent as one. On a laptop the title and header buttons are centred over the stage, which is capped narrower than the page. A one-line credit to [Matt Ford](https://dashdotrobot.com/), whose Mode Matrix method the whole tool runs on, sits at the foot of the stage.
 
 **Either side can hold either standard.** The big `148x12` / `157x12` label at the top of each side card is a button, not a caption — click it and that side switches standards, landing on the same position in the other catalogue so you get a comparable hub rather than the top of the list. Both hub dropdowns also list all 30 hubs grouped by standard, so picking across the groups does the same thing; that is how a wheelbuilder thinks about it anyway, since you choose a hub and its standard follows. This is what makes a 148-vs-148 (or 157-vs-157) comparison possible.
 
-Both hub rows are always on screen, so choosing a pair is two ordinary pickers and never a mode. Each picker lists the whole catalogue under `148x12` and `157x12` headings, and choosing a hub from the other group is what changes that row's standard, so a same-standard comparison (148 against 148, or 157 against 157) is set up the same way as any other; the label above each picker follows the hub chosen in it. The sentence names each side by its axle standard, and by the hub's own name when both sides hold the same one, because then the standard names nothing. It never says "weaker": 25.9 kgf against 20.3 kgf is 28% stronger measured from the weaker hub and 22% weaker measured from the stronger one, and a reader shown both words keeps the wrong figure. The wheel turns to the hub just changed, and the switch under it flips between the two. The reasoning, with the alternatives considered, is in `docs/adr/001-compact-comparison-model.md`, and the requirements are in `docs/specs/001-compact-mode-redesign/prd.md`.
+Both hub rows are always on screen, so choosing a pair is two ordinary pickers and never a mode. Each picker lists the whole catalogue under `148x12` and `157x12` headings, and choosing a hub from the other group is what changes that row's standard, so a same-standard comparison (148 against 148, or 157 against 157) is set up the same way as any other; the label above each picker follows the hub chosen in it. The sentence names each side by its axle standard, and by the hub's own name when both sides hold the same one, because then the standard names nothing. It never says "weaker": 50.5 kgf against 43.9 kgf is 15% stronger measured from the weaker hub and 13% weaker measured from the stronger one, and a reader shown both words keeps the wrong figure. The wheel turns to the hub just changed, and the switch under it flips between the two. The reasoning, with the alternatives considered, is in `docs/adr/001-compact-comparison-model.md`, and the requirements are in `docs/specs/001-compact-mode-redesign/prd.md`.
 
 A side's standard is *derived* from the hub it is holding rather than stored next to it, so the two can never disagree, and shared links keep working unchanged — they already carried hub ids. When both sides land on the same standard, every piece of copy that would have named it (the hero badge, the six per-metric verdicts, the bottom line, the hero subtitle, simplified mode's comparison line) names the hub instead, because at that point the standard no longer distinguishes anything.
 
@@ -50,7 +50,7 @@ One thing the drawing invites readers to over-conclude, and which the catalogue 
 
 **Secondary cards.** Lateral strength, radial strength, lateral stiffness, and tension balance are all expanded by default. **Buckling margin is collapsed by default** — it's the metric readers reach for least often, so it starts out of the way and opens on tap.
 
-**Narrow screens open with the detail cards collapsed.** Below 640px (the width at which the four metric cards already drop to one column) every detail card except lateral strength starts closed. Each card's header line still carries its one-sentence verdict — and on a phone it wraps onto its own line instead of being cut off — so a visitor scans six verdicts rather than scrolling six bodies. Collapsed rather than a swipeable row, deliberately: a horizontal scroller inside an iframe competes with the page's own vertical scroll, and a card that is merely closed is still one tap from its full content. The list is `COLLAPSE_ON_NARROW` in the script.
+**Narrow screens open with the detail cards collapsed.** Below 640px (the width at which the four metric cards already drop to one column) every detail card except lateral strength starts closed (buckling margin and the "Two standards, one bike" note are closed at every width). Each card's header line still carries its one-sentence verdict — and on a phone it wraps onto its own line instead of being cut off — so a visitor scans verdicts rather than scrolling card bodies. Collapsed rather than a swipeable row, deliberately: a horizontal scroller inside an iframe competes with the page's own vertical scroll, and a card that is merely closed is still one tap from its full content. The list is `COLLAPSE_ON_NARROW` in the script.
 
 ### Why the numbers differ
 
@@ -122,7 +122,7 @@ Ford's method treats the bicycle wheel as a curved beam (the rim) supported by a
 
 The core reference is:
 
-> Ford, M.T. (2018). *Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel.* PhD thesis, Northwestern University. Available via: [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc)
+> Ford, M.T. (2018). *Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel.* PhD thesis, Northwestern University. Available via: [github.com/dashdotrobot/phd-thesis](https://github.com/dashdotrobot/phd-thesis)
 
 ### Where this widget's copy of the engine comes from
 
@@ -148,16 +148,21 @@ engine, forever, not just at the two dated snapshots below.
 This widget's own `<script id="engine">` block (in `index.html`) is a
 copy of that already-checked JS file, taken at wheel-physics-core commit
 `1e81384` (2026-10-24, discrete-spoke strength and buckling) and last
-re-synced at `4aff90a` (2026-12-11, rim radius ERD/2 + 3.5 mm). Later core
+re-synced at `4aff90a` (2026-12-11, rim radius ERD/2 + 3.5 mm), with Ford's
+license notice added from `05179df` (2026-12-22, no numbers changed). Later core
 additions (taco estimate, per-spoke and torque output, insight outputs) are
 used only by the Lab and are not in this copy; they left the outputs this
 widget shows unchanged. `.github/workflows/core-sync.yml` checks the copy
-on every push, every PR and once a week: `tools/check-core-sync.mjs` runs
+on every push to `main`, every pull request and once a week:
+`tools/check-core-sync.mjs` runs
 the widget's engine and the core's current `js/engine.js` on all 30
 catalogue hubs at 26 builds and fails if any number the widget uses
 differs (to 1e-9, relative). It also requires the pasted
-`<script id="build-link">` to equal the core's `js/build-link.js`. When it
-fails, re-sync the copy from the core. To run it locally:
+`<script id="build-link">` to equal the core's `js/build-link.js`, and the
+engine block to carry the core's license notice. When it fails, re-sync the
+copy from the core. The same workflow runs `tools/check-readme-numbers.mjs`,
+which recomputes the figures quoted in this README with the page's own
+engine. To run it locally:
 `node tools/check-core-sync.mjs <path to a wheel-physics-core checkout>`. The Python itself never runs
 when someone opens this page — only the pre-checked JavaScript does; the
 Python's only job is sitting in wheel-physics-core as the thing the JS gets
@@ -221,7 +226,7 @@ The most fundamental constraint on a dished rear wheel. Because the rim sits clo
 
 **What the number means.** A ratio of 66% means the NDS spokes carry 66 kgf for every 100 kgf on the DS. Wider axles (157 vs 148) push the flanges further apart and typically improve the ratio, because the NDS offset increases relative to the DS offset. Larger flange diameters can raise it further.
 
-**Editorial note on thresholds.** The widget displays the ratio without a pass/fail line. Dished MTB rear wheels in this dataset land between 56–82% under standard conditions. The often-cited "80% target" appears in wheel building guides as a quality aspiration, not a structural requirement from Ford's analysis, and most production Boost hubs do not reach it. Labeling builds below 80% as "failing" would flag the majority of wheels in common use; this widget instead lets the numbers speak.
+**Editorial note on thresholds.** The widget displays the ratio without a pass/fail line. Dished MTB rear wheels in this dataset land between 56–83% under standard conditions. The often-cited "80% target" appears in wheel building guides as a quality aspiration, not a structural requirement from Ford's analysis, and most production Boost hubs do not reach it. Labeling builds below 80% as "failing" would flag the majority of wheels in common use; this widget instead lets the numbers speak.
 
 ### Does the ratio change with wheel size (27.5" vs 29")?
 
@@ -532,13 +537,15 @@ into this widget's `<script id="engine">` block.
 | `images/pmr-carpet-1896-mask.png` | The carpet-weave mask for the DMC-12 page texture: US Design Patent 25,495 (Crowe, 1896, public domain), the same file the MTB Patent Atlas header uses. Loaded only by themes that turn the texture on. |
 | `images/pmr-carpet-1896-SOURCE.md` | Provenance of the mask: patent number, public-domain basis, and how the asset was made. |
 | `tools/check-core-sync.mjs` | Checks the pasted engine, build-link, share-text and my-wheel copies against wheel-physics-core (run by `.github/workflows/core-sync.yml`). |
+| `tools/check-readme-numbers.mjs` | Recomputes the figures quoted in this README and fails when the text no longer matches (same workflow). |
+| `CHANGELOG.md` | What changed and when. |
 | `README.md` | This document. |
 
 ---
 
 ## License and attribution
 
-The physics engine is a port of Matt Ford's `bike-wheel-calc`, which is licensed under the MIT License. The original library and its documentation are available at [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc).
+The physics engine is a port of Matt Ford's `bike-wheel-calc`, which is licensed under the MIT License; its copyright and permission notice travels with the engine, at the top of the `<script id="engine">` block. The original library and its documentation are available at [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc).
 
 Widget UI, hub data compilation, strength metric formulas, and this README: © PostMillennium MTB / RedFoxRun, 2026.
 
