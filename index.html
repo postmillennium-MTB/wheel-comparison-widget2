@@ -51,7 +51,7 @@
   --edge-strong:#7f879d;    /* control outline: 3.6:1 against white (WCAG 1.4.11 asks 3:1) */
   --well:#eceff5;           /* inset tracks and the selected table row, lighter than the page */
   --lift:0 1px 0 rgba(255,255,255,.8) inset, 0 1px 2px rgba(24,32,56,.20), 0 12px 24px -16px rgba(24,32,56,.55);
-  --a:#e69f00; --a-text:#8a5800; --a-soft:#faf3e3;   /* 148 — amber  */
+  --a:#c28600; --a-text:#8a5800; --a-soft:#faf3e3;   /* 148 — amber; was #e69f00, 2.3:1 on white, now 3.1:1 so its chart lines and dots meet 3:1 */
   --b:#0072b2; --b-text:#005684; --b-soft:#e8f2f9;   /* 157 — blue   */
   --ok:#1b7a53; --warn:#9a5b00; --over:#b3261e;
   --accent:#ff2d78; --accent-text:#c2185b; --accent-soft:#ffe2ee;
@@ -96,7 +96,7 @@ html[data-theme="tr6"]{
   --paper:#cdd9d0; --card:#f8fbf8; --line:rgba(4,73,44,.18);
   --edge:#8ea698; --edge-strong:#6a8576; --well:#e7efe9;
   --lift:0 1px 0 rgba(255,255,255,.85) inset, 0 1px 2px rgba(6,40,24,.20), 0 12px 24px -16px rgba(6,40,24,.55);
-  --a:#a8541e; --a-text:#7d3a10; --a-soft:#f6e9df;   /* 148 — tan leather  */
+  --a:#be5f22; --a-text:#964613; --a-soft:#f6e9df;   /* 148 — tan leather; was #a8541e / #7d3a10, too close to the green under protanopia (OKLab dE 6.0 / 5.4), now 10.1 / 10.2 */
   --b:#0a5c37; --b-text:#064027; --b-soft:#e2efe7;   /* 157 — racing green */
   --ok:#0a5c37; --warn:#8a5500; --over:#a52a1e;
   --accent:#04492c; --accent-text:#033a23; --accent-soft:#dfe9e1;
@@ -120,8 +120,8 @@ html[data-theme="db5"]{
   --ground-image:linear-gradient(180deg,#8dbfdb 0%,#93a894 100%);   /* Caribbean Pearl at the top, California Sage at the bottom */
   --edge:#5f7667; --edge-strong:#6a8576; --well:#e9eeea;
   --lift:0 1px 0 rgba(255,255,255,.85) inset, 0 1px 2px rgba(10,30,20,.22), 0 12px 24px -16px rgba(10,30,20,.6);
-  --a:#7a1f33; --a-text:#6b1623; --a-soft:#f6e8ea;   /* 148 — Dubonnet red  */
-  --b:#1f3a6b; --b-text:#14284a; --b-soft:#e6ecf5;   /* 157 — Midnight Blue */
+  --a:#7a1f33; --a-text:#7a1928; --a-soft:#f6e8ea;   /* 148 — Dubonnet red  */
+  --b:#1f3a6b; --b-text:#1a3260; --b-soft:#e6ecf5;   /* 157 — Midnight Blue; text shades were #6b1623 / #14284a, protanopia dE 7.9, now 10.3 */
   --ok:#1b6e48; --warn:#8a5500; --over:#b3261e;
   --accent:#6b1623; --accent-text:#5a1020; --accent-soft:#f3e3e6;
   --accent-glow:rgba(107,22,35,.28);
