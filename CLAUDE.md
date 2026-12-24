@@ -12,8 +12,10 @@ The wheel-strength math comes from Matthew Ford's Mode Matrix method via
   postmillenniumrenaissance.com/wheel-comparison-widget2/ serves this repo's
   `main`, so work on a branch and merge only with Jon's go.
 - **The engine is a copy.** `<script id="engine">` in `index.html` is a copy
-  of wheel-physics-core's `js/engine.js` (currently matching commit `4aff90a`,
-  2026-12-11; it leaves out the core outputs only the Lab uses).
+  of wheel-physics-core's `js/engine.js` (numbers match commit `4aff90a`,
+  2026-12-11, with the license notice from `05179df`; it leaves out the core
+  outputs only the Lab uses). Keep the `/*! @license` notice at its top:
+  Ford's MIT license requires it in every copy.
   Change the math there, validate it there, then re-sync the copy; never edit
   the physics here first. `js/build-link.js`, `js/share-text.js` and `js/my-wheel.js` are pasted in the same way.
   `tools/check-core-sync.mjs` (CI: `core-sync.yml`, also weekly) fails when
@@ -29,7 +31,11 @@ The wheel-strength math comes from Matthew Ford's Mode Matrix method via
 - **README numbers come from the engine.** When quoting a hub's K_lat,
   F_lat or balance in `README.md`, take it from the catalogue table's
   conditions (or say which conditions) and re-run it, rather than copying
-  an older figure.
+  an older figure. `node tools/check-readme-numbers.mjs` compares the quoted
+  figures with the page's engine and CI runs it; when you quote a new one,
+  add it there.
+- **The README describes the tool as it is today.** What changed, when, and
+  what a figure used to be go in `CHANGELOG.md`.
 
 ## Color accessibility (colorblind-safe)
 

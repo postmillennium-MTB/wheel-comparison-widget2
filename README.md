@@ -8,7 +8,7 @@ Live widget: [postmillenniumrenaissance.com/wheel-comparison-widget2](https://ww
 
 ## What this tool does
 
-This widget lets you select a real hub from each axle standard, choose wheel size and spoke gauge, and see how the two builds compare across four structural metrics: lateral stiffness, lateral strength, radial strength, and buckling margin. All four are computed from the geometry you enter — not looked up from a table.
+This widget lets you select a real hub from each axle standard, choose wheel size and spoke gauge, and see how the two builds compare across five measures: lateral strength, radial strength, lateral stiffness, tension balance, and buckling margin. All five are computed from the geometry you enter — not looked up from a table.
 
 The result the widget is built around — lateral strength, F_lat — is surfaced as a single headline verdict at the top of the comparison column ("157x12 wheel wins," followed by the percentage), with the raw kgf for both builds shown underneath it. Every other metric lives in the cards below, available but deliberately secondary; the point of the tool is that one number, and the layout says so.
 
@@ -24,11 +24,11 @@ The intended audience is two groups who often want the same answer for different
 
 **Card headers.** Each side's config card leads with the numeric axle standard ("148x12" / "157x12") set large and centered, with the marketing nickname ("Boost axle" / "Super Boost axle") in smaller type beneath it. The nickname carries a hover tooltip with its trademark trivia — "Boost is a marketing nickname from Trek, circa 2014/2015" and "Super Boost is a marketing nickname from Pivot, circa 2016" — so the jargon stays in the UI but is explained on demand rather than assumed.
 
-**Simplified mode.** The toggle at the top right strips the page back to what a reader asks first: which two hubs, and how much stronger one is than the other. It hides the shared build settings, both sides' config cards, the headline verdict card, all six detail cards, the bottom-line paragraph, and the method note. What it shows, top to bottom on a phone: two framed rows, one per hub (amber first, blue second), each with its own picker, the axle standard that hub belongs to (`148x12` or `157x12`), and a bar and kgf figure for its lateral strength on one shared scale; the answer in a frame of its own, set as one sentence on three lines (`157x12` / `is 28% stronger` / `than 148x12`), always leading with the stronger build; the condition strip (`29" · 32H · 120 kgf DS · same rim both sides · drive-side bracing 4.63° (148x12) vs 5.55° (157x12)`); and the wheel, drawn from the real flange geometry, with a small "Wheel shows" switch under it (`148x12`, `157x12`, or `Both`, which draws the two wheels side by side with one shared camera, so dragging either turns both). The answer is on a phone's first screen and the wheel is the picture of it, not the way in. Nothing leaves the DOM — every hidden control stays wired and keeps feeding the engine, so switching back shows a fully current full view, and the hub you pick in either view is the same state. The mode rides in the shareable link as `sm=148`, `sm=157` or `sm=both`, naming which row the wheel was showing (or both) (the first or the second; the numbers are the historical names of the two slots, not the standards they hold, so a 148-vs-148 comparison still has an `sm=157` second row), so a simplified comparison can be sent as one. On a laptop the title and header buttons are centred over the stage, which is capped narrower than the page. A one-line credit to [Matt Ford](https://dashdotrobot.com/), whose Mode Matrix method the whole tool runs on, sits at the foot of the stage.
+**Simplified mode.** The toggle at the top right strips the page back to what a reader asks first: which two hubs, and how much stronger one is than the other. It hides the shared build settings, both sides' config cards, the headline verdict card, every detail card, the bottom-line paragraph, and the method note. What it shows, top to bottom on a phone: two framed rows, one per hub (amber first, blue second), each with its own picker, the axle standard that hub belongs to (`148x12` or `157x12`), and a bar and kgf figure for its lateral strength on one shared scale; the answer in a frame of its own, set as one sentence on three lines (`157x12` / `is 20 percent stronger` / `than 148x12`), always leading with the stronger build; the condition strip (`29" · 32H · 120 kgf DS · same rim both sides · drive-side bracing 4.63° (148x12) vs 5.55° (157x12)`); and the wheel, drawn from the real flange geometry, with a small "Wheel shows" switch under it (`148x12`, `157x12`, or `Both`, which draws the two wheels side by side with one shared camera, so dragging either turns both). The answer is on a phone's first screen and the wheel is the picture of it, not the way in. Nothing leaves the DOM — every hidden control stays wired and keeps feeding the engine, so switching back shows a fully current full view, and the hub you pick in either view is the same state. The mode rides in the shareable link as `sm=148`, `sm=157` or `sm=both`, naming which row the wheel was showing (or both) (the first or the second; the numbers are the historical names of the two slots, not the standards they hold, so a 148-vs-148 comparison still has an `sm=157` second row), so a simplified comparison can be sent as one. On a laptop the title and header buttons are centred over the stage, which is capped narrower than the page. A one-line credit to [Matt Ford](https://dashdotrobot.com/), whose Mode Matrix method the whole tool runs on, sits at the foot of the stage.
 
 **Either side can hold either standard.** The big `148x12` / `157x12` label at the top of each side card is a button, not a caption — click it and that side switches standards, landing on the same position in the other catalogue so you get a comparable hub rather than the top of the list. Both hub dropdowns also list all 30 hubs grouped by standard, so picking across the groups does the same thing; that is how a wheelbuilder thinks about it anyway, since you choose a hub and its standard follows. This is what makes a 148-vs-148 (or 157-vs-157) comparison possible.
 
-Both hub rows are always on screen, so choosing a pair is two ordinary pickers and never a mode. Each picker lists the whole catalogue under `148x12` and `157x12` headings, and choosing a hub from the other group is what changes that row's standard, so a same-standard comparison (148 against 148, or 157 against 157) is set up the same way as any other; the label above each picker follows the hub chosen in it. The sentence names each side by its axle standard, and by the hub's own name when both sides hold the same one, because then the standard names nothing. It never says "weaker": 25.9 kgf against 20.3 kgf is 28% stronger measured from the weaker hub and 22% weaker measured from the stronger one, and a reader shown both words keeps the wrong figure. The wheel turns to the hub just changed, and the switch under it flips between the two. The reasoning, with the alternatives considered, is in `docs/adr/001-compact-comparison-model.md`, and the requirements are in `docs/specs/001-compact-mode-redesign/prd.md`.
+Both hub rows are always on screen, so choosing a pair is two ordinary pickers and never a mode. Each picker lists the whole catalogue under `148x12` and `157x12` headings, and choosing a hub from the other group is what changes that row's standard, so a same-standard comparison (148 against 148, or 157 against 157) is set up the same way as any other; the label above each picker follows the hub chosen in it. The sentence names each side by its axle standard, and by the hub's own name when both sides hold the same one, because then the standard names nothing. It never says "weaker": 52.5 kgf against 43.9 kgf is 20% stronger measured from the weaker hub and 16% weaker measured from the stronger one, and a reader shown both words keeps the wrong figure. The wheel turns to the hub just changed, and the switch under it flips between the two. The reasoning, with the alternatives considered, is in `docs/adr/001-compact-comparison-model.md`, and the requirements are in `docs/specs/001-compact-mode-redesign/prd.md`.
 
 A side's standard is *derived* from the hub it is holding rather than stored next to it, so the two can never disagree, and shared links keep working unchanged — they already carried hub ids. When both sides land on the same standard, every piece of copy that would have named it (the hero badge, the six per-metric verdicts, the bottom line, the hero subtitle, simplified mode's comparison line) names the hub instead, because at that point the standard no longer distinguishes anything.
 
@@ -36,7 +36,7 @@ One naming wart worth knowing: the `148`/`157` in element ids and in `ST.hub148`
 
 **The wheel spins.** Continuously, one revolution every 14 seconds — slow enough to read as a machine idling rather than something demanding attention. A single `requestAnimationFrame` loop drives the spin and the geometry tween together; two loops would double the paint rate and let them tear. The loop is parked whenever it would be wasted work: the mode is closed, the tab is backgrounded, or the stage has scrolled off screen (`IntersectionObserver`). Under `prefers-reduced-motion: reduce` it never starts — a permanent animation is precisely what that setting exists to stop. The bracing-angle annotation stays at twelve o'clock while the spokes turn under it: it marks where the angle is measured, so pinning it keeps the number readable instead of carrying it around the rim.
 
-**One wheel, not two.** This is deliberate, and it is the opposite of what a comparison tool would suggest. Two wheels side by side at honest scale look identical: the difference between a 148 and a 157 build is roughly one degree of bracing angle (4.63° vs 5.52° for the two Chris King hubs at 29"/32H), which is imperceptible on a 600 mm wheel. A side-by-side picture would therefore argue *against* the strength gap printed underneath it (15% for this pair), and the only way to make the two look different is to inflate the drawing past the angle being quoted. Switching one wheel between the standards puts the same change on the channel the eye is actually sensitive to — motion — and the geometry, the bracing angle, the headline number, and the series color all tween together over 380 ms off one clock. `prefers-reduced-motion: reduce` skips the tween and lands on the final state.
+**One wheel, not two.** This is deliberate, and it is the opposite of what a comparison tool would suggest. Two wheels side by side at honest scale look identical: the difference between a 148 and a 157 build is roughly one degree of bracing angle (4.63° vs 5.55° for the two Chris King hubs at 29"/32H), which is imperceptible on a 600 mm wheel. A side-by-side picture would therefore argue *against* the strength gap printed underneath it (20% for this pair), and the only way to make the two look different is to inflate the drawing past the angle being quoted. Switching one wheel between the standards puts the same change on the channel the eye is actually sensitive to — motion — and the geometry, the bracing angle, the headline number, and the series color all tween together over 380 ms off one clock. `prefers-reduced-motion: reduce` skips the tween and lands on the final state.
 
 **The wheel drawing** is ported from the PMR homepage's PLATE I: a wireframe wheel on a canvas with no library, N spokes, two flanges and a rim, rotated by a plain 3×3 and projected. Two things differ from the homepage version. First, the model: the homepage has no hub catalogue, so it derives both flange offsets from one spacing number using a fixed NDS ratio and a single PCD, whereas here each hub's real `nds`, `ds`, `pds` and `pnds` drive the drawing, the two flanges get their own radii, and the rim radius is the real ERD/2 — so changing wheel size changes the picture the way it changes the physics. Second, the drag: on the homepage, dragging spreads the hub, because spacing is the free variable there; here spacing is fixed by the hub you picked, so dragging it would contradict the number on screen. Drag orbits the camera instead, which is the gesture worth having anyway — a bracing angle is invisible head-on, and turning the wheel is what brings it into view. The homepage's `VIS_SPREAD = 1.8` drawing exaggeration carries over, and as there it is drawing-only: every quoted angle uses the true offsets.
 
@@ -50,7 +50,7 @@ One thing the drawing invites readers to over-conclude, and which the catalogue 
 
 **Secondary cards.** Lateral strength, radial strength, lateral stiffness, and tension balance are all expanded by default. **Buckling margin is collapsed by default** — it's the metric readers reach for least often, so it starts out of the way and opens on tap.
 
-**Narrow screens open with the detail cards collapsed.** Below 640px (the width at which the four metric cards already drop to one column) every detail card except lateral strength starts closed. Each card's header line still carries its one-sentence verdict — and on a phone it wraps onto its own line instead of being cut off — so a visitor scans six verdicts rather than scrolling six bodies. Collapsed rather than a swipeable row, deliberately: a horizontal scroller inside an iframe competes with the page's own vertical scroll, and a card that is merely closed is still one tap from its full content. The list is `COLLAPSE_ON_NARROW` in the script.
+**Narrow screens open with the detail cards collapsed.** Below 640px (the width at which the four metric cards already drop to one column) every detail card except lateral strength starts closed (buckling margin and the "Two standards, one bike" note are closed at every width). Each card's header line still carries its one-sentence verdict — and on a phone it wraps onto its own line instead of being cut off — so a visitor scans verdicts rather than scrolling card bodies. Collapsed rather than a swipeable row, deliberately: a horizontal scroller inside an iframe competes with the page's own vertical scroll, and a card that is merely closed is still one tap from its full content. The list is `COLLAPSE_ON_NARROW` in the script.
 
 ### Why the numbers differ
 
@@ -93,8 +93,8 @@ Any URL carrying state overrides the rule outright — a shared full-mode link o
 **Copy result.** The clipboard button copies the comparison on screen as a few plain-text lines, for places that show no link preview, such as a Pinkbike comment: lateral strength and lateral stiffness on separate, labelled lines (they are different properties and can disagree), the build, a credit to Ford's Mode Matrix method, and the share link. The wording is wheel-physics-core's `js/share-text.js`, pasted as `<script id="share-text">` the same way as `build-link.js`, so a result reads the same from the Lab. A build past its buckling tension gets no strength percentage, matching the cards. Example:
 
 ```
-Lateral STRENGTH (sideways load before the first spoke goes slack): CK Centerlock 157x12 is 15% stronger than CK Centerlock 148x12 (50.5 vs 43.9 kgf).
-Lateral STIFFNESS (sideways load per mm of flex, a different property): CK Centerlock 157x12 is 32% stiffer than CK Centerlock 148x12 (172 vs 130 N/mm).
+Lateral STRENGTH (sideways load before the first spoke goes slack): CK Centerlock 157x12 is 20% stronger than CK Centerlock 148x12 (52.5 vs 43.9 kgf).
+Lateral STIFFNESS (sideways load per mm of flex, a different property): CK Centerlock 157x12 is 24% stiffer than CK Centerlock 148x12 (162 vs 130 N/mm).
 Build: 29", 32 spokes, 120 kgf drive-side spoke tension.
 Model: Matthew Ford's Mode Matrix method (Ford 2018, PhD thesis, Northwestern).
 https://www.postmillenniumrenaissance.com/wheel-comparison-widget2#...
@@ -122,7 +122,7 @@ Ford's method treats the bicycle wheel as a curved beam (the rim) supported by a
 
 The core reference is:
 
-> Ford, M.T. (2018). *Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel.* PhD thesis, Northwestern University. Available via: [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc)
+> Ford, M.T. (2018). *Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel.* PhD thesis, Northwestern University. Available via: [github.com/dashdotrobot/phd-thesis](https://github.com/dashdotrobot/phd-thesis)
 
 ### Where this widget's copy of the engine comes from
 
@@ -148,16 +148,21 @@ engine, forever, not just at the two dated snapshots below.
 This widget's own `<script id="engine">` block (in `index.html`) is a
 copy of that already-checked JS file, taken at wheel-physics-core commit
 `1e81384` (2026-10-24, discrete-spoke strength and buckling) and last
-re-synced at `4aff90a` (2026-12-11, rim radius ERD/2 + 3.5 mm). Later core
+re-synced at `4aff90a` (2026-12-11, rim radius ERD/2 + 3.5 mm), with Ford's
+license notice added from `05179df` (2026-12-22, no numbers changed). Later core
 additions (taco estimate, per-spoke and torque output, insight outputs) are
 used only by the Lab and are not in this copy; they left the outputs this
 widget shows unchanged. `.github/workflows/core-sync.yml` checks the copy
-on every push, every PR and once a week: `tools/check-core-sync.mjs` runs
+on every push to `main`, every pull request and once a week:
+`tools/check-core-sync.mjs` runs
 the widget's engine and the core's current `js/engine.js` on all 30
 catalogue hubs at 26 builds and fails if any number the widget uses
 differs (to 1e-9, relative). It also requires the pasted
-`<script id="build-link">` to equal the core's `js/build-link.js`. When it
-fails, re-sync the copy from the core. To run it locally:
+`<script id="build-link">` to equal the core's `js/build-link.js`, and the
+engine block to carry the core's license notice. When it fails, re-sync the
+copy from the core. The same workflow runs `tools/check-readme-numbers.mjs`,
+which recomputes the figures quoted in this README with the page's own
+engine. To run it locally:
 `node tools/check-core-sync.mjs <path to a wheel-physics-core checkout>`. The Python itself never runs
 when someone opens this page — only the pre-checked JavaScript does; the
 Python's only job is sitting in wheel-physics-core as the thing the JS gets
@@ -221,7 +226,7 @@ The most fundamental constraint on a dished rear wheel. Because the rim sits clo
 
 **What the number means.** A ratio of 66% means the NDS spokes carry 66 kgf for every 100 kgf on the DS. Wider axles (157 vs 148) push the flanges further apart and typically improve the ratio, because the NDS offset increases relative to the DS offset. Larger flange diameters can raise it further.
 
-**Editorial note on thresholds.** The widget displays the ratio without a pass/fail line. Dished MTB rear wheels in this dataset land between 56–82% under standard conditions. The often-cited "80% target" appears in wheel building guides as a quality aspiration, not a structural requirement from Ford's analysis, and most production Boost hubs do not reach it. Labeling builds below 80% as "failing" would flag the majority of wheels in common use; this widget instead lets the numbers speak.
+**Editorial note on thresholds.** The widget displays the ratio without a pass/fail line. Dished MTB rear wheels in this dataset land between 56–83% under standard conditions. The often-cited "80% target" appears in wheel building guides as a quality aspiration, not a structural requirement from Ford's analysis, and most production Boost hubs do not reach it. Labeling builds below 80% as "failing" would flag the majority of wheels in common use; this widget instead lets the numbers speak.
 
 ### Does the ratio change with wheel size (27.5" vs 29")?
 
@@ -229,12 +234,13 @@ Yes, but only very slightly — wheel size is a minor, second-order effect on th
 
 | Hub | 26" | 27.5" | 29" | 32" | spread |
 |---|---|---|---|---|---|
-| CK Centerlock 157x12 | 67.61% | 67.57% | 67.51% | 67.46% | 0.15 pp |
+| CK Centerlock 157x12 | 71.87% | 71.83% | 71.78% | 71.74% | 0.13 pp |
 | Project 321 G3 157x12 | 83.25% | 83.22% | 83.19% | 83.16% | 0.09 pp |
 | DMR Zone Centerlock 148x12 | 55.66% | 55.62% | 55.58% | 55.53% | 0.13 pp |
 
 (32H, 2.0 mm spokes, 100 kgf DS, sourced ERDs (538 / 567 / 605 / 649 mm), re-run 2026-12-11 with the
-rim radius at ERD/2 + 3.5 mm. Project 321 G3 157x12 reads higher than the 81.6% this table
+rim radius at ERD/2 + 3.5 mm; the CK row on 2026-12-23 with its current dimensions.
+Project 321 G3 157x12 reads higher than the 81.6% this table
 showed before the October 2026 correction to that hub's offsets.)
 
 So going from 27.5" to 29" moves the ratio by roughly 0.04 percentage points — essentially nothing next to the tens-of-points spread you see just from switching hubs. The mechanism is real (larger wheel radius → both spoke bracing angles shrink slightly, and they don't shrink at exactly the same rate when the two flanges differ in offset or PCD, so the ratio drifts a hair), but it's swamped by hub geometry.
@@ -245,7 +251,7 @@ Worth noting: wheel size matters much more for the other three metrics — K_lat
 
 How hard it is to push the rim sideways at the contact patch with a unit force. Higher is stiffer. Under the Mode Matrix method, the value accounts for both the rim's resistance to bending and torsion and the spoke bed's resistance to lateral displacement. The tension-softening effect — whereby pre-tension in the spokes actually reduces lateral stiffness slightly via hoop compression — is included.
 
-Across the 30 hubs in this dataset at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, DT Swiss TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 176.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
+Across the 30 hubs in this dataset at standard build conditions (29 in, 32H, 2.0 mm spokes, 100 kgf DS tension, DT Swiss TK540 rim), K_lat ranges from **105.9 to 144.8 N/mm for 148** builds and **122.1 to 177.7 N/mm for 157** builds. The variation within each standard is as large as the difference between standards — meaning hub geometry and wheel size matter as much as the axle width.
 
 ### Lateral strength F_lat (kgf)
 
@@ -287,27 +293,42 @@ Hub flange dimensions — center-to-flange offsets (DS and NDS) and flange pitch
 
 ### Primary source documents
 
-Manufacturer documents the entries in this catalogue were read from directly. Links are to the manufacturers' own files, not to mirrors or third-party spoke-calculator databases.
+The documents behind every entry in this catalogue. They are the maker's own for 27 of the 30 hubs. Hadley has no website of its own, so its two hubs come from Balle Racing, the shop that sells them online. The DT Swiss 350 148 comes from a published hub chart. DMR no longer lists the Zone 148, so its link is a dealer's page. The Wheel Strength Lab's HUB SPECS tab shows the same links hub by hub, and wheel-physics-core's `validation/hub-double-check-2026-12-22/` compares every hub with its first source and, for 23 of them, a second one.
 
 | Source | Covers | Link |
 |---|---|---|
 | KOM, *2023v8.0 Hub Spoke Offset, Pitch Circle Diameter and Spoke Seat Offset for KOM Xeno Hubs* | Both KOM Xeno entries | [PDF](https://a57737a1-faee-44f3-9d3e-369eef96078a.filesusr.com/ugd/f3b2d6_b44b975756194f24bea35c5b5da6b68a.pdf?index=true) |
 | Hope Technology, *Pro5 PCD — J-Bend, 2025* | Both Hope Pro5 entries, and the 2026-09 correction below | [PDF](https://www.hopetech.com/webtop/modules/_repository/1/documents/Pro5_PCD_J_Bend_2025.pdf) |
-| DT Swiss, 350 hub data via the DT spoke calculator | Both DT Swiss 350 entries | [spokes-calculator.dtswiss.com](https://spokes-calculator.dtswiss.com) |
-| DMR Bikes, Zone rear hub product pages | Both DMR Zone entries | [157 Super Boost](https://dmrbikes.com/products/dmr-zone-super-boost-rear-hub) |
+| DT Swiss, 350 hub data via the DT spoke calculator | DT Swiss 350 157 entry (the version from 2021) | [spokes-calculator.dtswiss.com](https://spokes-calculator.dtswiss.com) |
+| Velodrop, *DT Swiss MTB Classic Hub Dimensions*, "2021+" row | DT Swiss 350 148 entry (the version from 2021) | [chart](https://velodrop.com/resources/hubs/dt-swiss-mtb-classic-hub-dimensions/); same figures at [Fair Wheel Bikes](https://www.fairwheelbikes.com/dt-swiss-350-j-bend-boost-disc-rear-hub.html) |
+| DMR Bikes, Zone rear hub product pages | Both DMR Zone entries | [157 Super Boost](https://dmrbikes.com/products/dmr-zone-super-boost-rear-hub); for the 148, [Winstanleys Bikes](https://winstanleysbikes.co.uk/dmr-zone-rear-hub) |
 | OneUp Components, rear hub product pages | OneUp 148 entry / OneUp 157 entry | [148x12](https://www.oneupcomponents.com/products/rear-hub) · [157x12](https://www.oneupcomponents.com/products/rear-hub-157x12) |
 | e*thirteen, *Sidekick Hub Dimensions for Wheelbuilding* | Both e*thirteen Sidekick entries | [support.ethirteen.com](https://support.ethirteen.com/hc/en-us/articles/29875435477787-Sidekick-Hub-Dimensions-for-Wheelbuilding) |
-| Chris King, rear hub product pages ("Rear hub specs for wheel building") | Both CK Centerlock entries, and the 2026-12 correction below | [Boost 148](https://chrisking.com/products/boost-centerlock-rear) · [Super Boost 157](https://chrisking.com/products/superboost-centerlock-rear) |
+| Chris King, *Boost Gen4 Hubsets* manual | Both CK Centerlock entries; see "Chris King publishes two sets" below | [PDF, page 21 (157) and 22 (148)](https://cdn.shopify.com/s/files/1/2920/2114/files/Chrisking_Boost_manual_r2.pdf?v=1738712697#page=21), from the [support page](https://chrisking.com/pages/support) |
+| Onyx, rear hub product pages (Center Lock versions) | All three Onyx entries | [MFU 148](https://onyxrp.com/store/mtb-hubs/onyx-mtb-mfu-boost-cl-ms-148-12-thru-bolt-rear-hub/) · [MFU 157](https://onyxrp.com/store/mtb-hubs/downhill-superboost-bike-hubs/onyx-mtb-mfu-cl-ms-157-12-thru-bolt-rear-hub/) · [Vesper 157](https://onyxrp.com/store/mtb-hubs/downhill-superboost-bike-hubs/onyx-vesper-mtb-dh-cl-ms-157-12-thru-bolt-rear-hub/) |
+| Spank, *Hex-Drive Hubs Dimensions* | Both Spank Hex J-Type entries | [PDF](https://cdn.shopify.com/s/files/1/2363/5997/files/SPANK_IND_-_HEX_DRIVE_HUBS_Dimensions.pdf?v=1616377620), from the [product page](https://spank-ind.com/products/spank-hex-j-type-rear-hub) |
+| Project 321, *G3 & RG3 Hub Dimension Chart* | Both Project 321 G3 entries | [PDF](https://cdn.shopify.com/s/files/1/0692/1273/3715/files/G3-RG3-Hub-Dimensions.pdf?v=1773754986), from the [technical guides](https://project321.com/pages/technical-guides) |
+| Industry Nine, *Mountain 6 Bolt Rear* | Both I9 Hydra 6-Bolt entries | [PDF](https://cdn.shopify.com/s/files/1/0662/2124/4610/files/6bmtnrr-112022.pdf), from [Hydra support](https://industrynine.com/pages/support-hydra) |
+| Industry Nine, *Mountain Centerlock Rear* | Both I9 Hydra Centerlock entries, and the 2026-12 correction below | [PDF](https://cdn.shopify.com/s/files/1/0662/2124/4610/files/clmtnrr.pdf), from [Hydra support](https://industrynine.com/pages/support-hydra) |
+| Industry Nine, *1/1 Mountain 6 Bolt Rear* | I9 1/1 148 entry | [PDF](https://cdn.shopify.com/s/files/1/0662/2124/4610/files/1-1mtn6brr.pdf), from [1/1 support](https://industrynine.com/pages/support-1-1) |
+| Erase, *Geometry Chart*, V2 J-Bend MTB IS | Both Erase entries, and the 2026-12 correction below | [erasecomponents.com](https://www.erasecomponents.com/geometrychart) |
+| Balle Racing, Hadley's retail site | Both Hadley entries | [148 Center Lock](https://www.balleracing.com/hadley-148mm-x-12mm-boost-rear-hubs/silver-boost-center-lock-148mm-x-12mm-shimano-hg) · [157 6-bolt](https://www.balleracing.com/hadley-157mm-x-12mm-thru-axle-rear-hubs/hadley-rear-silver-157mm-x-12mm-thru-axle-hub) |
 
-The KOM link is a direct file URL from KOM's site and carries a generated filename, so it is the kind of link that rots; the document is identified above by its full title and version (2023v8.0) so it stays findable if the URL moves. Entries predating this table were compiled from manufacturer specifications without the source file being recorded at the time — a gap worth closing as those hubs are next revisited.
+The KOM link is a direct file URL from KOM's site and carries a generated filename, so it is the kind of link that rots; the document is identified above by its full title and version (2023v8.0) so it stays findable if the URL moves. The Shopify PDF links (Spank, Project 321, Industry Nine) can move the same way, so each row also links the maker's page that lists the file.
 
 No measurements in this dataset were taken with calipers by the widget author. Hub geometry is inherently difficult to measure and varies slightly between production batches. If you have caliper measurements from a specific hub and they differ from the values here, the measured values should be considered more reliable. The widget accepts any geometry values via the advanced panel if you want to compare directly.
 
-**Correction (2026-12), Chris King.** The CK Centerlock 157x12 entry had DS 28.8 / NDS 40.3 mm, with no source recorded. Chris King's own product page lists "Center to Flange DS: 28.6mm" and "Center to Flange NDS: 42.6mm" (flange diameter 57.4 mm on both sides, unchanged), so the entry now uses those, in this widget, the Wheel Strength Lab and wheel-physics-core together. The 148x12 entry already matched its page (24 / 36.3 / 57.4 mm). Found in wheel-physics-core's input check of 2026-12-21. At the default build (29", 32H, 2.0 mm, 120 kgf DS) the 157 goes from 52.5 to 50.5 kgf lateral strength and from 161.8 to 172.2 N/mm lateral stiffness, and its tension balance from 71.8% to 67.5%: the wider NDS offset makes the wheel stiffer and less evenly tensioned, so the first spoke goes slack sooner. The default pair's lead becomes 15% in strength (was 20%) and 32% in stiffness (was 24%).
+**Correction (2026-12), Industry Nine and Erase.** Sixteen entries had no source recorded. On 2026-12-22 each was compared with the document listed above (wheel-physics-core's `validation/hub-source-check-2026-12-22/`): 13 matched exactly and three did not, so those three now use the maker's figures, in this widget, the Wheel Strength Lab and wheel-physics-core together. The I9 Hydra Centerlock 157x12 had a drive-side offset of 28 mm; Industry Nine's sheet gives 29. The two Erase hubs had their flange diameters the wrong way round; Erase's chart gives 50 mm on the drive side and 56 mm on the non-drive side. At the default build (29", 32H, 2.0 mm, 120 kgf DS) the I9 goes from 49.1 to 51.4 kgf lateral strength (+4.6%) and from 171.2 to 174.1 N/mm lateral stiffness (+1.7%). The Erase hubs change by less than 1% in both.
 
-**Addition (2026-09), DT Swiss.** The two DT Swiss 350 entries come from DT's own spoke calculator, which is where DT publishes this data — there is no downloadable spec sheet for it. Left maps to the non-drive side and right to the drive side, and DT's data carries its own confirmation of that: alongside the two flange offsets it gives a "mid-flange offset" of −6.6 mm toward the left for the 157. The midpoint between flanges computes to (41.1 − 27.9) / 2 = 6.60 mm toward the left from the stored values, matching DT's figure. That only works if the offsets are measured from hub centre, which is what this model needs, so the mapping is confirmed by the source rather than assumed from it.
+**Disc mounts in the Onyx and Hadley entries.** The makers sell some of these hubs in more than one disc version with different flange figures. The three Onyx entries are the Center Lock versions; the Hadley 148 is the Center Lock version and the Hadley 157 the 6-bolt one.
 
-**Both entries are the 6-bolt variant, and the name says so for a reason.** DT's Center Lock 350 has different flange diameters from the 6-bolt at the same axle width — the same trap that produced the Hope Pro5 error recorded below, where the right axle width was read off the wrong row. An earlier attempt to source these figures from search results returned exactly that failure, pairing the 148's flange offsets with the 157's flange diameters. Any future DT addition needs the right disc interface as well as the right width.
+**Chris King publishes two sets of figures for the 157.** The CK Centerlock 157x12 entry uses the ones in Chris King's *Boost Gen4 Hubsets* manual ([page 21](https://cdn.shopify.com/s/files/1/2920/2114/files/Chrisking_Boost_manual_r2.pdf?v=1738712697#page=21)): 28.8 mm drive side, 40.3 mm non-drive side. Four shops and a hub chart give the same. Chris King's [product page](https://chrisking.com/products/superboost-centerlock-rear) says 28.6 and 42.6 mm instead; this widget used those from 2026-12-21 to 2026-12-23. The flange diameter is 57.4 mm in both. At the default build (29", 32H, 2.0 mm, 120 kgf DS) the product page's figures would give 50.5 kgf lateral strength in place of 52.5 and 172.2 N/mm lateral stiffness in place of 161.8. The 148x12 entry matches both the manual (page 22) and its product page. The evidence for each set is in wheel-physics-core's `validation/hub-double-check-2026-12-22/`. No hub was measured, so a caliper reading of this one would be especially useful.
+
+**DT Swiss: both entries are the version made from 2021 on.** DT changed the 350's flanges in 2021. The 6-bolt 148 went from 58 / 52 mm (non-drive / drive) and 36.6 / 23.3 mm offsets to 60 / 50.5 and 36.6 / 23.4; the 157 went from 58 / 52 and 41.0 / 26.7 to 60 / 50.5 and 41.1 / 27.9. Until 2026-12-23 the 148 entry here was the older version, so the pair compared two generations of the hub. The older 148 differs by less than half a percent in lateral strength and in lateral stiffness.
+
+The 157 comes from DT's own spoke calculator, which is where DT publishes this data. Left maps to the non-drive side and right to the drive side, and DT's data carries its own confirmation of that: alongside the two flange offsets it gives a "mid-flange offset" of −6.6 mm toward the left for the 157. The midpoint between flanges computes to (41.1 − 27.9) / 2 = 6.60 mm toward the left from the stored values, matching DT's figure. That only works if the offsets are measured from hub centre, which is what this model needs, so the mapping is confirmed by the source rather than assumed from it. The 148's 2021 figures come from a hub chart and a shop listing that agree on all four numbers, and a second shop that gives the same flange diameters.
+
+**Both entries are the 6-bolt variant, and the name says so for a reason.** DT's Center Lock 350 has different flange diameters from the 6-bolt at the same axle width — the same trap that produced the Hope Pro5 error recorded below, where the right axle width was read off the wrong row. Any future DT addition needs the right disc interface and the right generation as well as the right width.
 
 **Why this pair matters beyond its numbers.** Until these were added, every hub in this catalogue was a premium aftermarket or boutique product. The DT Swiss 350 is the highest-volume hub in mountain biking and is what a large share of readers are actually riding. Its presence makes the ranges below less a description of what specialist hubs do and more a description of the field.
 
@@ -327,7 +348,7 @@ What the conversion *does* change is the cassette's position relative to the fra
 
 **Addition (2026-09), e\*thirteen.** Two entries came from e\*thirteen's own support-article dimension table, *"Sidekick Hub Dimensions for Wheelbuilding"*: **Sidekick Rear MTB Hub V2 148x12 Boost** (part numbers HB5UKA-204 through -209) and **Sidekick Pro Rear MTB Hub V2 157x12 Superboost** (HB5UKA-222, -223, -226, -227). The same article also lists a non-Pro "Sidekick Rear MTB Hub V2 157x12 Superboost" (HB5UKA-210 through -215) with identical published geometry to the Pro version — it was left out simply because it wasn't the one asked for, not for any data reason, and it can be added later without new sourcing work if wanted.
 
-The article's table gives "Flange Diameter Left/Right" and "Center to Flange Left/Right" per model, with no column stating which side is drive vs non-drive. Unlike the DT Swiss and KOM entries above, where the source document itself supplied an independent figure (a mid-flange offset, a front-hub row) that confirmed the mapping, no such internal check exists here. Left is entered as non-drive and right as drive on the strength of two things instead: the near-universal MTB convention that the drive side is the right side of the bike, and internal consistency with every other hub already in this dataset — Left > Right on both new rows (38.0 > 21.0 at 148, 42.5 > 25.5 at 157), matching the NDS > DS pattern every other hub here shows, where a reversed mapping would have shown the opposite. That is corroboration, not confirmation from the source itself, so caliper measurements against a physical Sidekick hub would be a genuine addition of information here, more so than for the other recent entries.
+The article's table gives "Flange Diameter Left/Right" and "Center to Flange Left/Right" per model, with no column stating which side is drive vs non-drive. Left is entered as non-drive and right as drive, and the table's own front-hub rows confirm it, as KOM's do: they put the left flange closer to centre (22.5 mm vs 36 mm), which is only correct if left is the disc side.
 
 Both Sidekick entries share one flange diameter, 60 mm on both sides — geometry contributes to the tension-balance ratio only through the two *offsets* on these hubs, not through a pitch-circle difference the way it does on, say, DT Swiss or Project 321.
 
@@ -376,22 +397,22 @@ The numbers are recorded here so the research is not lost and nobody re-derives 
 | I9 Hydra Centerlock 148x12 | 148 | 62.2% | 144.8 | 5247 | 334.7 | PASS |
 | I9 1/1 Mountain 6-Bolt 148x12 | 148 | 62.5% | 134.4 | 5258 | 314.6 | PASS |
 | Hope Pro5 6-Bolt 148x12 | 148 | 64.9% | 124.3 | 5263 | 297.0 | PASS |
-| Erase MTB IS V2 148x12 | 148 | 66.3% | 142.8 | 5246 | 334.3 | PASS |
+| Erase MTB IS V2 148x12 | 148 | 65.9% | 143.3 | 5246 | 334.8 | PASS |
 | Hadley 148x12 | 148 | 62.2% | 133.7 | 5255 | 313.0 | PASS |
 | OneUp 148x12 | 148 | 60.7% | 137.5 | 5246 | 318.4 | PASS |
 | KOM Xeno 148x12 | 148 | 77.2% | 105.9 | 5256 | 268.4 | PASS |
 | DMR Zone Centerlock 148x12 | 148 | 55.6% | 133.7 | 5256 | 306.1 | PASS |
-| DT Swiss 350 6-Bolt 148x12 | 148 | 63.8% | 132.9 | 5254 | 312.5 | PASS |
+| DT Swiss 350 6-Bolt 148x12 | 148 | 63.9% | 133.4 | 5254 | 313.5 | PASS |
 | e*thirteen Sidekick 148x12 | 148 | 55.6% | 134.4 | 5260 | 307.7 | PASS |
 | Onyx 157x12 | 157 | 66.6% | 164.9 | 5230 | 379.1 | PASS |
 | Onyx Vesper 157x12 | 157 | 65.8% | 162.3 | 5226 | 372.9 | PASS |
 | Spank Hex J-Type 157x12 | 157 | 75.2% | 164.5 | 5243 | 386.2 | PASS |
-| CK Centerlock 157x12 | 157 | 67.5% | 175.7 | 5233 | 403.0 | PASS |
+| CK Centerlock 157x12 | 157 | 71.8% | 165.5 | 5239 | 385.3 | PASS |
 | Project 321 G3 157x12 | 157 | 83.2% | 122.1 | 5263 | 303.3 | PASS |
 | I9 Hydra 6-Bolt 157x12 | 157 | 71.1% | 169.6 | 5238 | 393.6 | PASS |
-| I9 Hydra Centerlock 157x12 | 157 | 65.9% | 174.7 | 5230 | 399.1 | PASS |
+| I9 Hydra Centerlock 157x12 | 157 | 68.2% | 177.7 | 5228 | 407.7 | PASS |
 | Hope Pro5 6-Bolt 157x12 | 157 | 68.6% | 156.9 | 5245 | 365.0 | PASS |
-| Erase MTB IS V2 157x12 | 157 | 70.0% | 176.7 | 5227 | 407.2 | PASS |
+| Erase MTB IS V2 157x12 | 157 | 69.6% | 177.2 | 5227 | 407.7 | PASS |
 | Hadley 157x12 | 157 | 66.6% | 167.6 | 5240 | 385.2 | PASS |
 | OneUp 157x12 | 157 | 74.3% | 132.2 | 5248 | 318.6 | PASS |
 | KOM Xeno 157x12 | 157 | 80.2% | 137.0 | 5239 | 331.5 | PASS |
@@ -399,7 +420,7 @@ The numbers are recorded here so the research is not lost and nobody re-derives 
 | DT Swiss 350 6-Bolt 157x12 | 157 | 67.9% | 166.4 | 5236 | 383.7 | PASS |
 | e*thirteen Sidekick Pro 157x12 | 157 | 60.4% | 167.0 | 5242 | 377.4 | PASS |
 
-The catalogue numbers were re-run on 2026-12-11 at ERD 605 mm with the rim radius at ERD/2 + 3.5 mm (see "Rim radius" above). This replaces a table that listed the 148 hubs twice, once at ERD 600 and once at ERD 605. "Baseline" PASS is from wheel-physics-core's 2026-12-11 baseline file, which checks the same engine against Ford's library, and `tools/check-core-sync.mjs` checks this widget's copy against that engine at all four ERDs above.
+The catalogue numbers were re-run on 2026-12-11 at ERD 605 mm with the rim radius at ERD/2 + 3.5 mm (see "Rim radius" above). This replaces a table that listed the 148 hubs twice, once at ERD 600 and once at ERD 605. The I9 Hydra Centerlock 157x12 and both Erase rows were re-run on 2026-12-22 with the corrected dimensions, and the CK Centerlock 157x12 and DT Swiss 350 148 rows on 2026-12-23. "Baseline" PASS is from wheel-physics-core's latest baseline file (2026-12-23), which checks the same engine against Ford's library, and `tools/check-core-sync.mjs` checks this widget's copy against that engine at all four ERDs above.
 
 "PASS" means the engine this widget ships matched Matthew Ford's `bike-wheel-calc` Python library to floating-point noise for that hub's geometry. wheel-physics-core's CI re-runs that check on every change to its engine: all 30 hubs at four build setups, including this one, covering tension ratio, both stiffnesses, both buckling tensions and both strength figures. The table was re-run on 2026-11-10 for the measured TK540 rim: every K_lat rose by 62 to 87% and every T_c avg by 2.0 to 2.2&times;, while the ratio column, which depends only on hub and spoke geometry, did not change.
 
@@ -409,11 +430,11 @@ T_c avg is the discrete-spoke buckling tension (see "Buckling tension T_c" above
 
 **Project 321 G3 148x12 vs 157x12.** Both versions of this hub use an unusually narrow NDS offset (32 mm) for their respective standards. The 157 version reaches the highest tension ratio of any *conventionally dished* 157 here (83.2%) but the lowest lateral stiffness in the 157 group (122.1 N/mm) — because while the ratio is excellent, the narrow NDS offset means the NDS spoke angle is steep and the absolute stiffness contribution is reduced. This is a good illustration of why no single metric tells the full story.
 
-**I9 Hydra Centerlock 157x12.** Among the highest lateral stiffness in the dataset (174.7 N/mm, third behind the Erase MTB IS 157x12 at 176.7 and the CK Centerlock 157x12 at 175.7) and one of the highest buckling margins (399.1 kgf, third behind the same two at 407.2 and 403.0), owing to a notably wide NDS offset (43 mm) that gives the NDS spokes excellent lateral bracing geometry.
+**I9 Hydra Centerlock 157x12.** The highest lateral stiffness in the dataset (177.7 N/mm, just ahead of the Erase MTB IS V2 157x12 at 177.2 and well ahead of the I9 Hydra 6-Bolt 157x12 at 169.6) and, level with the Erase, the highest buckling tension (407.7 kgf; the I9 6-bolt is next at 393.6), owing to a notably wide NDS offset (43 mm) that gives the NDS spokes excellent lateral bracing geometry.
 
 **KOM Xeno 148x12 — the clearest tension-balance-versus-stiffness trade in the dataset.** This hub posts the best tension balance of any 148 in the catalogue by a wide margin (77.2%, against a 148 median near 65%) and simultaneously the lowest lateral stiffness of any hub here, either standard (105.9 N/mm). Both come from the same two geometry choices: a 46 mm flange PCD, the smallest in the dataset, and a flange spacing of 54 mm that sits the two flanges unusually close together. The small PCD shortens the lever the spokes act on and steepens their angle at the rim, which costs bracing stiffness; the narrow, comparatively even flange spacing is what keeps the two sides' tensions close. A builder reading only the tension-ratio column would rank this hub first among 148s, and a builder reading only the stiffness column would rank it last. Neither column is wrong, and this is the sharpest illustration in the catalogue of why the widget shows four metrics instead of a score.
 
-**DT Swiss 350 — a bigger flange on the side that needs it.** Almost every hub here uses a drive-side flange as large as or larger than the non-drive side: 15 of the 28 entries preceding this pair had the larger flange on the drive side, 11 ran them equal, and only OneUp went the other way. DT joins OneUp as the exception, and does it at both widths — 58 mm non-drive against 52 mm drive at 148, 60 against 50.5 at 157. A larger non-drive flange lengthens the lever those spokes pull on, which is the side a dished rear wheel has least to work with. The 157 lands at 166.4 N/mm on a 67.9% balance, a stronger combination than most of the group, without resorting to the deep dish of the DMR.
+**DT Swiss 350 — a bigger flange on the side that needs it.** Almost every hub here uses a drive-side flange as large as or larger than the non-drive side: of the other 28 entries, 13 have the larger flange on the drive side, 11 run them equal, and only the OneUp and Erase pairs go the other way. DT joins them, and does it at both widths: 60 mm non-drive against 50.5 mm drive on the 148 and the 157 alike. A larger non-drive flange lengthens the lever those spokes pull on, which is the side a dished rear wheel has least to work with. The 157 lands at 166.4 N/mm on a 67.9% balance, a stronger combination than most of the group, without resorting to the deep dish of the DMR.
 
 **DMR Zone, both standards — among the most dished hubs here, and what that does and does not buy.** The Zone 148 ties the e\*thirteen Sidekick 148x12 for the lowest tension balance in the catalogue (55.6%; the two share the same 38.0 / 21.0 offsets), and the Zone 157 is second-lowest of the 157s (61.3%, above only the e\*thirteen Sidekick Pro 157x12 at 60.4%, and below 12 of the 15 148s). DMR runs the same idea at both widths: a 56 mm PCD with the flanges set wide and well off-centre — 38.0 NDS against 21.0 DS at 148, 41.0 against 25.0 at 157.
 
@@ -421,7 +442,7 @@ What that buys is less than it might appear. Both land mid-pack for lateral stif
 
 The broader pattern in the 148 group is close to monotonic in the other direction. Ranked by stiffness, the top five run 61–68% balance and the bottom two run 69–77%: Project 321 (109.9 N/mm, 69.1%) and the KOM Xeno (105.9 N/mm, 77.2%) sit last on stiffness and first on balance. Across this catalogue the two metrics trade against each other far more often than they move together — which is the case for showing four numbers rather than one score.
 
-**Axle standard is not the only driver.** The 148 range (105.9–144.8 N/mm) and 157 range (122.1–176.7 N/mm) overlap — the three softest 157s (Project 321 G3, OneUp, KOM Xeno) sit inside the 148 range. A well-specified 148 build with a high-quality hub and large-flanged hubs can outperform a poorly specified 157 build. What the 157 standard enables is a structural ceiling that is simply not available at 148 mm — the best 157 hubs reach about 22% higher lateral stiffness than the best 148 hubs in this dataset.
+**Axle standard is not the only driver.** The 148 range (105.9–144.8 N/mm) and 157 range (122.1–177.7 N/mm) overlap — the three softest 157s (Project 321 G3, OneUp, KOM Xeno) sit inside the 148 range. A well-specified 148 build with a high-quality hub and large-flanged hubs can outperform a poorly specified 157 build. What the 157 standard enables is a structural ceiling that is simply not available at 148 mm — the best 157 hubs reach about 23% higher lateral stiffness than the best 148 hubs in this dataset.
 
 ---
 
@@ -532,13 +553,15 @@ into this widget's `<script id="engine">` block.
 | `images/pmr-carpet-1896-mask.png` | The carpet-weave mask for the DMC-12 page texture: US Design Patent 25,495 (Crowe, 1896, public domain), the same file the MTB Patent Atlas header uses. Loaded only by themes that turn the texture on. |
 | `images/pmr-carpet-1896-SOURCE.md` | Provenance of the mask: patent number, public-domain basis, and how the asset was made. |
 | `tools/check-core-sync.mjs` | Checks the pasted engine, build-link, share-text and my-wheel copies against wheel-physics-core (run by `.github/workflows/core-sync.yml`). |
+| `tools/check-readme-numbers.mjs` | Recomputes the figures quoted in this README and fails when the text no longer matches (same workflow). |
+| `CHANGELOG.md` | What changed and when. |
 | `README.md` | This document. |
 
 ---
 
 ## License and attribution
 
-The physics engine is a port of Matt Ford's `bike-wheel-calc`, which is licensed under the MIT License. The original library and its documentation are available at [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc).
+The physics engine is a port of Matt Ford's `bike-wheel-calc`, which is licensed under the MIT License; its copyright and permission notice travels with the engine, at the top of the `<script id="engine">` block. The original library and its documentation are available at [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc).
 
 Widget UI, hub data compilation, strength metric formulas, and this README: © PostMillennium MTB / RedFoxRun, 2026.
 

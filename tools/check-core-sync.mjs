@@ -15,6 +15,8 @@
 //    same name, character for character. Each is skipped, with a note, while
 //    the core's main branch does not have that file yet (the widget's copy
 //    arrived alongside the core change that adds it).
+// 4. License: the engine block must contain the /*! @license notice that
+//    opens the core's js/engine.js, character for character.
 //
 // The physics is Matthew Ford's Mode Matrix method (bike-wheel-calc, MIT);
 // wheel-physics-core checks its engine against his library, this script only
@@ -108,7 +110,19 @@ for (const name of ["share-text", "my-wheel"]) {
   }
 }
 
-if (failures || !linkOk || !shareOk) {
+// ── 4. license notice ────────────────────────────────────────────────────
+// Matthew Ford's MIT license requires his notice in every copy of the engine.
+// Skipped while the core's engine.js does not open with one yet.
+let licenseOk = true;
+const notice = readFileSync(join(core, "js", "engine.js"), "utf8").match(/^\/\*! @license[\s\S]*?\*\//);
+if (notice) {
+  licenseOk = block("engine").includes(notice[0]);
+  console.log(`license notice: ${licenseOk ? "carried by" : "MISSING from"} the widget's engine block`);
+} else {
+  console.log("license notice: core engine.js has none yet; check skipped");
+}
+
+if (failures || !linkOk || !shareOk || !licenseOk) {
   console.error("\nThe widget's copy no longer matches wheel-physics-core. Re-sync the <script> block(s) from the core (see README, \"Where this widget's copy of the engine comes from\").");
   process.exit(1);
 }

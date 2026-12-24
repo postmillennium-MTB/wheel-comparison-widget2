@@ -386,6 +386,7 @@ body.simple .simple-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:2
 .s-credit{font-size:10.5px;color:var(--faint);margin-top:10px;line-height:1.5}
 .s-credit a{color:var(--b-text);text-decoration:underline;text-underline-offset:2px}
 .s-credit a:hover{text-decoration-thickness:2px}
+.s-credit p{margin:0 0 6px}.s-credit p:last-child{margin-bottom:0}
 
 /* The wheel and the switch that says which hub it is showing. Changing a hub
    above points the wheel at it; the switch is for flipping back and forth. */
@@ -848,6 +849,7 @@ html[data-theme="mgb"] .hero,html[data-theme="tr6"] .hero,html[data-theme="db5"]
 .note a{color:var(--on-ground-link);text-decoration:underline;text-underline-offset:2px}
 .note a:hover{text-decoration-thickness:2px}
 .note .credit{display:block;margin-top:10px;color:var(--on-ground);font-weight:600}
+.note .credit-body{display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -961,9 +963,10 @@ Ford's discrete-spoke model, checked against his code the same way.</p>
   <div class="s-foot">
     <button type="button" class="s-more" id="s-more" hidden>Show the full
       breakdown &mdash; stiffness, vertical hits and buckling margin &rarr;</button>
-    <div class="s-credit">This project could not have been possible without the
+    <div class="s-credit"><p>This project could not have been possible without the
       work of Mechanical Engineer <a href="https://dashdotrobot.com/"
-      target="_blank" rel="noopener">Matt Ford</a>.</div>
+      target="_blank" rel="noopener">Matt Ford</a>, Associate Teaching Professor at University of Washington Tacoma USA.</p>
+      <p>This site&rsquo;s calculations are informed by academic papers from Matt Ford including the landmark 2018 <i>Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel</i>, Northwestern University. Strength figures (F_lat, F_rad) are the point lateral or radial loads cause the first spoke to go slack (lose tension). A spoke losing tension is a prequel for a taco or rim failure. Hub flange dimensions compiled directly from manufacturer documentation. More details of calculations and assumptions can be found in the <a href="https://github.com/postmillennium-MTB/wheel-comparison-widget2#readme" target="_blank" rel="noopener">readme</a>. Always verify against manufacturer data and a professional wheel builder before making decisions.</p></div>
   </div>
 </div>
 
@@ -1277,7 +1280,8 @@ Spoke geometry uses a rim radius of ERD/2 + 3.5 mm (306 mm on a 29in rim, as in 
 steel spokes, E = 210 GPa. Rim: DT Swiss TK540, stiffness as measured by Ford, Peng &amp; Balogun (2018).
 Hub flange dimensions compiled from manufacturer documentation.
 <span class="credit">This project could not have been possible without the work of Mechanical
-Engineer <a href="https://dashdotrobot.com" target="_blank" rel="noopener">Matt Ford</a>.</span>
+Engineer <a href="https://dashdotrobot.com" target="_blank" rel="noopener">Matt Ford</a>, Associate Teaching Professor at University of Washington Tacoma USA.</span>
+<span class="credit-body">This site&rsquo;s calculations are informed by academic papers from Matt Ford including the landmark 2018 <i>Reinventing the Wheel: Stress Analysis, Stability, and Optimization of the Bicycle Wheel</i>, Northwestern University. Strength figures (F_lat, F_rad) are the point lateral or radial loads cause the first spoke to go slack (lose tension). A spoke losing tension is a prequel for a taco or rim failure. Hub flange dimensions compiled directly from manufacturer documentation. More details of calculations and assumptions can be found in the <a href="https://github.com/postmillennium-MTB/wheel-comparison-widget2#readme" target="_blank" rel="noopener">readme</a>. Always verify against manufacturer data and a professional wheel builder before making decisions.</span>
 </p>
 </div>
 
@@ -1290,6 +1294,34 @@ Engineer <a href="https://dashdotrobot.com" target="_blank" rel="noopener">Matt 
   // MTB-wheel-lab had independently drifted apart on the same physics
   // before wheel-physics-core existed.
   //
+/*! @license
+ * Wheel physics engine: a JavaScript port of Matthew Ford's bike-wheel-calc
+ * (https://github.com/dashdotrobot/bike-wheel-calc). The method and the original
+ * code are his: Ford, M.T. (2018), Reinventing the Wheel, PhD thesis,
+ * Northwestern University.
+ *
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2015 Matthew Ford
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 /* ── Wheel physics engine ─────────────────────────────────────────────────────
  * THE canonical implementation. Both postmillennium-MTB/MTB-wheel-lab and
  * postmillennium-MTB/wheel-comparison-widget2 are meant to consume this file
@@ -2246,24 +2278,24 @@ const HUBS_148 = [
   { id:'h12', name:'I9 Hydra Centerlock 148x12',   nds:39,   ds:24,    pds:60.0, pnds:49.0 },
   { id:'h14', name:'I9 1/1 Mountain 6-Bolt 148x12',     nds:37,   ds:23,    pds:60.0, pnds:58.0 },
   { id:'h15', name:'Hope Pro5 6-Bolt 148x12',           nds:35,   ds:22.6,  pds:59.0, pnds:57.0 },
-  { id:'h17', name:'Erase MTB IS V2 148x12',  nds:38,   ds:25,    pds:56.0, pnds:50.0 },
+  { id:'h17', name:'Erase MTB IS V2 148x12',  nds:38,   ds:25,    pds:50.0, pnds:56.0 },
   { id:'h20', name:'Hadley 148x12',                  nds:37.1, ds:22.9,  pds:59.0, pnds:52.0 },
   { id:'h21', name:'OneUp 148x12',          nds:38,   ds:23,    pds:48.0, pnds:52.0 },
   { id:'h23', name:'KOM Xeno 148x12',     nds:30.5, ds:23.5,  pds:46.0, pnds:46.0 },
   { id:'h27', name:'DMR Zone Centerlock 148x12',  nds:38,   ds:21,    pds:56.0, pnds:56.0 },
-  { id:'h28', name:'DT Swiss 350 6-Bolt 148x12',        nds:36.6, ds:23.3,  pds:52.0, pnds:58.0 },
+  { id:'h28', name:'DT Swiss 350 6-Bolt 148x12',        nds:36.6, ds:23.4,  pds:50.5, pnds:60.0 },
   { id:'h30', name:'e*thirteen Sidekick 148x12',  nds:38,   ds:21,    pds:60.0, pnds:60.0 },
 ];
 const HUBS_157 = [
   { id:'h2',  name:'Onyx 157x12',                   nds:41.4, ds:27.42, pds:50.0, pnds:50.0 },
   { id:'h3',  name:'Onyx Vesper 157x12',            nds:41.4, ds:26.97, pds:50.0, pnds:42.0 },
   { id:'h4',  name:'Spank Hex J-Type 157x12',      nds:39.5, ds:29.5,  pds:64.0, pnds:58.0 },
-  { id:'h7',  name:'CK Centerlock 157x12',      nds:42.6, ds:28.6,  pds:57.4, pnds:57.4 },
+  { id:'h7',  name:'CK Centerlock 157x12',      nds:40.3, ds:28.8,  pds:57.4, pnds:57.4 },
   { id:'h9',  name:'Project 321 G3 157x12',          nds:32,   ds:26.5,   pds:60.5, pnds:55.0 },
   { id:'h11', name:'I9 Hydra 6-Bolt 157x12',        nds:41,   ds:29,    pds:60.0, pnds:58.0 },
-  { id:'h13', name:'I9 Hydra Centerlock 157x12',     nds:43,   ds:28,    pds:60.0, pnds:49.0 },
+  { id:'h13', name:'I9 Hydra Centerlock 157x12',     nds:43,   ds:29,    pds:60.0, pnds:49.0 },
   { id:'h16', name:'Hope Pro5 6-Bolt 157x12',        nds:39.6, ds:27,    pds:59.0, pnds:57.0 },
-  { id:'h18', name:'Erase MTB IS V2 157x12',  nds:42.5, ds:29.5,  pds:56.0, pnds:50.0 },
+  { id:'h18', name:'Erase MTB IS V2 157x12',  nds:42.5, ds:29.5,  pds:50.0, pnds:56.0 },
   { id:'h19', name:'Hadley 157x12',                 nds:41.5, ds:27.5,  pds:59.0, pnds:59.0 },
   { id:'h22', name:'OneUp 157x12',          nds:35,   ds:26,    pds:48.0, pnds:52.5 },
   { id:'h24', name:'KOM Xeno 157x12',  nds:35,   ds:28,    pds:46.0, pnds:46.0 },
