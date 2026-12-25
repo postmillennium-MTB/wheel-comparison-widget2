@@ -212,6 +212,8 @@ Every analytical model makes simplifying assumptions. The ones that matter most 
 
 **Steel spokes, E = 210 GPa.** Titanium or carbon spokes would require a different Young's modulus. The widget does not support non-steel spokes.
 
+**3-cross lacing only.** Every build is laced 3-cross on both sides; the engine fixes it and there is no lacing control. Many MTB rear wheels are laced 2-cross on one or both sides. On the default CK Centerlock pair (29", 32H, 120 kgf), 2-cross reads about 9% higher in lateral stiffness and about 2.5–2.7% higher in lateral strength, with tension balance almost unchanged (wheel-physics-core `validation/audit-check-2026-12-25/`).
+
 **Straight-gauge spokes only.** Each spoke's diameter is constant along its full length. Real butted spokes (e.g. 2.0–1.5–2.0) have thicker ends than their nominal middle gauge, giving them higher effective axial stiffness than a straight-gauge spoke of the same nominal diameter. This mainly affects F_lat at thin gauges — see the caution under "Lateral strength F_lat" below.
 
 ---

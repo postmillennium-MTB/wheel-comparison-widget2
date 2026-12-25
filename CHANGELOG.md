@@ -3,6 +3,14 @@
 Wheel-strength figures come from Matthew Ford's Mode Matrix method (Ford 2018,
 PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
+## 2026-12-25
+
+- README notes that every build is laced 3-cross (no lacing control). From an
+  outside review checked in wheel-physics-core `validation/audit-check-2026-12-25/`.
+  That review also found the Lab opened 32" wheels at 100 kgf while this widget
+  opens at 120; the Lab is being changed to 120 (MTB-wheel-lab #59), which makes
+  the "matches MTB-wheel-lab's default" comment in `index.html` true again.
+
 ## 2026-12-23
 
 - CK Centerlock 157x12 back to 28.8 / 40.3 mm DS / NDS (28.6 / 42.6 since
