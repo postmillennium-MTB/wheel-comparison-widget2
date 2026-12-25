@@ -9,7 +9,7 @@ The wheel-strength math comes from Matthew Ford's Mode Matrix method via
 ## Working rules
 
 - **Merging to `main` publishes.** The live page at
-  postmillenniumrenaissance.com/wheel-comparison-widget2/ serves this repo's
+  postmillenniumrenaissance.com/wheel-compare/ serves this repo's
   `main`, so work on a branch and merge only with Jon's go.
 - **The engine is a copy.** `<script id="engine">` in `index.html` is a copy
   of wheel-physics-core's `js/engine.js` (numbers match commit `4aff90a`,

@@ -5,6 +5,13 @@ PhD thesis, Northwestern) via wheel-physics-core. Newest first.
 
 ## 2026-12-25
 
+- "Share link" and "Copy result" now give the page's current address,
+  `postmillenniumrenaissance.com/wheel-compare/#...`, instead of
+  `/wheel-comparison-widget2#...`, the address before the page moved on
+  2026-12-22. The old address still redirects with the build intact, so links
+  already shared keep working. The pasted `js/build-link.js` is re-synced with
+  wheel-physics-core's (same change there). Found in wheel-physics-core
+  `validation/tool-check-2026-12-25/`.
 - README notes that every build is laced 3-cross (no lacing control). From an
   outside review checked in wheel-physics-core `validation/audit-check-2026-12-25/`.
   That review also found the Lab opened 32" wheels at 100 kgf while this widget
