@@ -565,7 +565,7 @@ into this widget's `<script id="engine">` block.
 
 The physics engine is a port of Matt Ford's `bike-wheel-calc`, which is licensed under the MIT License; its copyright and permission notice travels with the engine, at the top of the `<script id="engine">` block. The original library and its documentation are available at [github.com/dashdotrobot/bike-wheel-calc](https://github.com/dashdotrobot/bike-wheel-calc).
 
-Widget UI, hub data compilation, strength metric formulas, and this README: © PostMillennium MTB / RedFoxRun, 2026.
+Widget UI, hub data compilation, strength metric formulas, and this README: © 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered. See [LICENSE](LICENSE).
 
 The carpet texture behind the panels is US Design Patent 25,495 (E. A. Crowe, 1896), expired and in the public domain; see `images/pmr-carpet-1896-SOURCE.md`.
 
